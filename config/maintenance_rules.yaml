@@ -1,0 +1,59 @@
+# 保养推荐规则
+# 每个规则包含 condition（维度+阈值）和 action（保养动作）
+
+rules:
+  - name: 故障间隔缩短超过30%
+    condition:
+      type: trend
+      operator: '>'
+      value: 1.3
+    action: 建议全面检修
+    priority: high
+
+  - name: 使用时长超过阈值
+    condition:
+      type: usage
+      operator: '>'
+      value: 1.0
+    action: 更换滤网/耗材
+    priority: medium
+
+  - name: 连续故障3次以上
+    condition:
+      type: frequency
+      operator: '>='
+      value: 3
+    action: 评估更换可行性
+    priority: high
+
+  - name: 上次维修距今超过180天
+    condition:
+      type: recency
+      operator: '>'
+      value: 180
+    action: 预防性保养
+    priority: medium
+
+  - name: 任意维度高风险
+    condition:
+      type: any
+      operator: '>='
+      value: 70
+    action: 紧急巡检
+    priority: high
+
+  - name: 使用时长超过2000小时
+    condition:
+      type: usage
+      operator: '>'
+      value: 2000
+    action: 更换滤网/耗材
+    priority: medium
+
+  - name: 故障频次显著增加
+    condition:
+      type: trend
+      operator: '>'
+      value: 1.5
+    action: 重点巡检
+    priority: high

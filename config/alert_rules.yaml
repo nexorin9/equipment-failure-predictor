@@ -1,0 +1,30 @@
+# 设备故障预警阈值配置
+
+# 风险分阈值
+high_risk_threshold: 70
+medium_risk_threshold: 40
+
+# Bootstrap 百分位阈值
+alert_threshold_percentile: 90
+
+# 设备类型权重（乘以计算后的风险分）
+device_weights:
+  MRI: 1.2
+  CT: 1.2
+  X光机: 1.0
+  超声: 1.0
+  监护仪: 1.0
+  输液泵: 1.0
+  呼吸机: 1.1
+  麻醉机: 1.1
+  急救设备: 1.5
+  default: 1.0
+
+# 黑名单（已报废/已计划淘汰设备不参与预警）
+blacklist: []
+
+# 预警推送规则（仅高风险才输出，中低风险可配置）
+alert_output_rules:
+  include_high: true
+  include_medium: true
+  include_low: false
